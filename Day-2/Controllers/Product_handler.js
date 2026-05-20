@@ -24,6 +24,15 @@ export let GetProductById=(req,res)=>{
     
 }
 export let createProduct=(req,res)=>{
+    let newData= req.body
+    let newId= Product.length+1;
+    newData.id= newId
+    Product.push(newData)
+    let data= {
+        message: "new data created sucessfully",
+        d: Product
+    }
+    res.status(200).json(data);
  
 }
 export let updateProduct=(req,res)=>{
